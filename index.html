@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>കനൽ — College Arts Festival</title>
+<meta name="claude:search" content="Website for കനൽ, the arts festival of Mankada Govt. Arts & Science College, Kolathur. It has a countdown, competition results with search and filters, a department leaderboard. Dark design with ember orange and large Malayalam type.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0807;--card:#1a1210;--ink:#f6e7cc;--o:#ff6a1a;--r:#c8231a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 "Anek Malayalam",sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;flex-wrap:wrap;justify-content:space-between;padding:.8rem 5vw;background:#0c0807ee}
+nav b{font-size:1.4rem;color:var(--o)}
+#links{display:flex;gap:1.5rem}
+#menu{display:none}
+@media(max-width:640px){#menu{display:block}#links{display:none;width:100%;flex-direction:column;gap:.5rem}#links.open{display:flex}}
+header{min-height:92vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:2rem 1rem;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#ff6a1acc,#c8231a55 30%,transparent 65%),repeating-radial-gradient(circle at 50% 100%,transparent 0 69px,#f6e7cc14 70px 71px)}
+header i{position:absolute;bottom:-9px;width:6px;height:6px;border-radius:50%;background:#ffb347;box-shadow:0 0 12px var(--o);animation:up 9s linear infinite}
+@keyframes up{to{transform:translate(30px,-90vh);opacity:0}}
+h1{width:min(46rem,92vw);margin:1.5rem 0;filter:drop-shadow(0 0 30px #ff6a1a66)}h1 img{display:block;width:100%}nav img{display:block;height:2.4rem}
+h2,.se{font-family:"Cormorant Garamond",serif}
+h2{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.1;margin-bottom:1.5rem}
+.se{font-size:1.7rem;font-style:italic}
+section{padding:5rem 5vw;max-width:75rem;margin:auto}
+button,.btn,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid #f6e7cc44;border-radius:4px;padding:.6rem 1rem;max-width:100%}
+button,.btn{cursor:pointer;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--o)}
+.hot{background:linear-gradient(90deg,var(--r),var(--o));border:0;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:1rem 0}
+.left{justify-content:flex-start}
+#count b{display:block;font-size:2.5rem;color:var(--o)}
+#count span{min-width:4.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem}
+.card{background:var(--card);padding:1.4rem;border-top:3px solid var(--r);overflow-wrap:anywhere}
+.p{border-left:4px solid;padding-left:.7rem;margin-top:.7rem}
+.p1,.rank.p1{border-color:#e8b73a}.p2,.rank.p2{border-color:#c7ccd4}.p3,.rank.p3{border-color:#c57a43}
+.rank{display:grid;grid-template-columns:3rem 1fr auto;gap:.5rem;align-items:center;background:var(--card);padding:1rem;margin-bottom:.6rem;border-left:5px solid #f6e7cc33}
+.rank meter,.bar{grid-column:2/4;height:5px;background:linear-gradient(90deg,var(--r),var(--o));transition:width 1s}
+.lead{box-shadow:0 0 35px #e8b73a55}
+#admin{display:none}
+footer{border-top:1px solid #f6e7cc22;padding:3rem 5vw;text-align:center}
+@supports(animation-timeline:view()){section{animation:in both;animation-timeline:view();animation-range:entry 0% entry 25%}@keyframes in{from{opacity:0;translate:0 30px}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><a href="#home"><img src="logo.png" alt="കനൽ"></a><button id="menu" aria-label="Menu">☰</button><div id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#results">Results</a><a href="#leaderboard">Leaderboard</a></div></nav>
+<header id="home">
+<p>Mankada Govt. Arts &amp; Science College, Kolathur</p>
+<h1><img src="logo.png" alt="കനൽ 2027, A Spark That Breaks Boundaries"></h1>
+<p>College Arts Festival <span id="ed"></span></p>
+<p class="se">Where Creativity Comes Alive.</p>
+<p id="when">Dates to be announced</p>
+<div class="row" id="count"></div>
+<div class="row"><a class="btn hot" href="#about">Enter Festival</a><a class="btn" href="#events">Explore Events</a></div>
+</header>
+<section id="about"><h2>A spark in every student</h2><p class="se" id="desc">A Celebration of Art, Culture &amp; Creativity. കനൽ brings the campus together to sing, dance, act, write and paint.</p>
+<div class="grid" style="margin-top:2rem"><div class="card"><h3>Our vision</h3>A campus where every student finds a stage and the courage to use it.</div><div class="card"><h3>Our mission</h3>To nurture talent, keep our cultural traditions alive and build friendship across departments.</div></div></section>
+<section id="events"><h2>Five stages, one fire</h2><div class="grid" id="cats"></div></section>
+<section id="results"><h2>Results</h2><p id="status" role="status"></p>
+<div class="row left"><input id="q" placeholder="Search student or competition" aria-label="Search"><select id="fd" aria-label="Department"></select><select id="fc" aria-label="Category"></select><select id="fs" aria-label="Status"><option value="published">Published</option><option value="upcoming">Upcoming</option></select></div><div class="grid" id="list"></div></section>
+<section id="leaderboard"><h2>Department leaderboard</h2><div id="board"></div></section>
+<footer><h3>കനൽ – College Arts Festival</h3><p>Mankada Govt. Arts &amp; Science College, Kolathur</p><p><a href="#results">Results</a> | <a href="#leaderboard">Leaderboard</a></p><p>© <span id="yr"></span> കനൽ</p></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const C=["Dance","Music","Theatre","Literature","Fine Arts"],N=["First","Second","Third"];
+const D={ed:"2027",start:"2026-12-31T00:00"};let R=[],S={...D},db,id=null,loaded=false;
+$("#yr").textContent=new Date().getFullYear();
+for(let i=0;i<14;i++){const e=document.createElement("i");e.style.cssText=`left:${i*7+3}%;animation-delay:-${i*2.3%9}s`;$("#home").append(e)}
+const opts=(a,all)=>(all?`<option value="">${all}</option>`:"")+a.map(x=>`<option>${esc(x)}</option>`).join("");
+$("#fc").innerHTML=opts(C,"All categories");
+$("#menu").onclick=()=>$("#links").classList.toggle("open");
+$("#links").onclick=()=>$("#links").classList.remove("open");
+function draw(){
+const depts=[...new Set(R.flatMap(r=>r.w.map(w=>w.d)).filter(Boolean))].sort(),sel=$("#fd").value;
+$("#fd").innerHTML=opts(depts,"All departments");$("#fd").value=sel;
+$("#cats").innerHTML=C.map(c=>`<div class="card"><h3>${c}</h3>${R.filter(r=>r.cat==c).length} competitions listed</div>`).join("");
+const q=$("#q").value.toLowerCase(),d=$("#fd").value,c=$("#fc").value,st=$("#fs").value;
+const L=R.filter(r=>r.status==st&&(!c||r.cat==c)&&(!d||r.w.some(w=>w.d==d))&&(r.event+" "+r.w.map(w=>w.n).join(" ")).toLowerCase().includes(q)).sort((a,b)=>b.at-a.at);
+$("#list").innerHTML=L.map(r=>`<div class="card"><h3>${esc(r.event)}</h3><small>${esc(r.cat)}, ${esc(r.type)}, ${esc(r.date)}</small>${r.status=="published"?r.w.map((w,i)=>w.n?`<div class="p p${i+1}">${N[i]}: <b>${esc(w.n)}</b><br>${esc(w.d)}</div>`:"").join(""):""}</div>`).join("")||"<p>Nothing here yet.</p>";
+const T={};R.filter(r=>r.status=="published").forEach(r=>r.w.forEach((w,i)=>{if(!w.d)return;const t=T[w.d]??={p:0,c:[0,0,0]};t.p+=[5,3,1][i];t.c[i]++}));
+const B=Object.entries(T).sort((a,b)=>b[1].p-a[1].p||b[1].c[0]-a[1].c[0]),max=B[0]?.[1].p;
+$("#board").innerHTML=B.map(([n,t],i)=>`<div class="rank ${i<3?"p"+(i+1):""} ${i?"":"lead"}"><h2 style="margin:0">${i+1}</h2><div><b>${esc(n)}</b><br><small>First ${t.c[0]}, Second ${t.c[1]}, Third ${t.c[2]}</small></div><h3>${t.p} pts</h3><div class="bar" style="width:${t.p/max*100}%"></div></div>`).join("")||"<p>The leaderboard starts with the first published result.</p>";
+}
+["#q","#fd","#fc","#fs"].forEach(s=>$(s).oninput=draw);
+function settings(){$("#ed").textContent=S.ed||"";if(S.desc)$("#desc").textContent=S.desc;if(S.start)$("#when").textContent=new Date(S.start).toLocaleString("en-IN",S.start.endsWith("00:00")?{dateStyle:"long"}:{dateStyle:"long",timeStyle:"short"});}
+function tick(){const t=new Date(S.start)-Date.now();if(t<=0)return $("#count").textContent="The festival has begun!";$("#count").innerHTML=["Days","Hours","Minutes","Seconds"].map((l,i)=>`<span><b>${t>0?Math.floor(t/[864e5,36e5,6e4,1e3][i])%[1e9,24,60,60][i]:"–"}</b>${l}</span>`).join("")}
+settings();tick();setInterval(tick,1000);draw();
+</script>
+</body>
+</html>
